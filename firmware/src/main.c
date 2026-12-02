@@ -98,6 +98,9 @@ int main(void)
     /* USER CODE BEGIN 3 */
     if (hang_request) {
       uart_print("[IWDG] hang requested: refresh stopped, reset in ~1 s\r\n");
+        uart_print("[IWDG] hang requested: refresh stopped, reset in ~1 s\r\n");
+      __disable_irq();   /* 인터럽트(TIM3 마커 토글)까지 멈춰야 정지 시점이 PA6에 보인다 */
+      while (1) { /* 일부러 멈춤 -> IWDG 리셋 */ }
       while (1) { /* 일부러 멈춤 -> IWDG 리셋 */ }
     }
 
